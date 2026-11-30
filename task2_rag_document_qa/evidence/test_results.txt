@@ -1,0 +1,73 @@
+================================================================================
+ TASK 2 - DOCUMENT Q&A ASSISTANT WITH RAG: TEST RESULTS
+ Datheon Internship | Python + Generative AI & LangChain
+================================================================================
+
+Environment
+  Python version      : 3.12.10 (virtual environment)
+  Chat model          : gemini-3.5-flash-lite
+  Embedding model     : models/gemini-embedding-001
+  Vector store        : ChromaDB (persisted in chroma_db/)
+  Test document       : Brightwater_Utilities_Staff_Handbook.pdf (4 pages)
+
+This file is a text transcription of the terminal output shown in the
+screenshot evidence/test_run_screenshot.png.
+
+--------------------------------------------------------------------------------
+RUN 1: single question through the command-line app
+--------------------------------------------------------------------------------
+(venv) C:\projects\Datheon-Python-GenAI-LangChain-Internship\task2_rag_document_qa>python app.py "How many days of annual leave do employees get?"
+
+Answer:
+Every full-time employee receives 21 working days of paid annual leave per calendar year [1].
+
+Sources:
+  - Brightwater_Utilities_Staff_Handbook.pdf, page 2
+
+Result: correct. The document states 21 working days on page 2, and the
+assistant cited that file and page.
+
+--------------------------------------------------------------------------------
+RUN 2: automatic verification script
+--------------------------------------------------------------------------------
+(venv) C:\projects\Datheon-Python-GenAI-LangChain-Internship\task2_rag_document_qa>python test_pipeline.py
+PASS - How many days of annual leave do employees get?
+    Answer : Every full-time employee receives 21 working days of paid annual leave per calendar year [1].
+    Sources: ['page 2']
+PASS - Within how many days must expense claims be submitted?
+    Answer : Expense claims must be submitted within 14 days of the date the money was spent [1].
+    Sources: ['page 3']
+PASS - How often must passwords be changed?
+    Answer : Passwords must be changed every 90 days [1].
+    Sources: ['page 4']
+PASS - How many days a week can staff work remotely?
+    Answer : Remote work is allowed for up to 2 days per week once an employee has finished probation and has written approval from the line manager [1].
+    Sources: ['page 1']
+PASS - What is the capital of France?  (must be refused)
+    Answer : I could not find this in the provided documents.
+
+5/5 checks passed
+
+--------------------------------------------------------------------------------
+INTERPRETATION
+--------------------------------------------------------------------------------
+Check                                   | Expected fact / page  | Result
+----------------------------------------+-----------------------+--------
+Annual leave days                       | 21 days, page 2       | PASS
+Expense claim deadline                  | 14 days, page 3       | PASS
+Password change interval                | 90 days, page 4       | PASS
+Remote working allowance                | 2 days a week, page 1 | PASS
+Question outside the document           | Must be refused       | PASS
+
+What this demonstrates:
+  1. Retrieval works: for each question the correct page of the PDF was found.
+  2. Answers are grounded in the document: each answer states the fact written
+     in the handbook and carries a citation marker [1].
+  3. Source page citations are accurate: the cited page matches the page that
+     contains the fact (page 2, 3, 4 and 1 respectively).
+  4. The assistant refuses to guess: the question about the capital of France
+     is not in the document, so it returned the fixed refusal sentence and
+     listed no sources.
+
+Final result: 5 of 5 checks passed.
+================================================================================
