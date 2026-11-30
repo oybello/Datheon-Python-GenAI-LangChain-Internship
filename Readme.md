@@ -17,10 +17,10 @@ Further tasks will be added to this table as they are completed.
 Datheon-Python-GenAI-LangChain-Internship/
 ├── README.md
 ├── .gitignore
-├── task1\\\_json\\\_extractor/
+├── task1\_json\_extractor/
 │   ├── README.txt
 │   └── ...
-└── task2\\\_rag\\\_document\\\_qa/
+└── task2\_rag\_document\_qa/
     ├── README.md
     ├── evidence/
     └── ...
@@ -31,9 +31,9 @@ Datheon-Python-GenAI-LangChain-Internship/
 Each project has its own virtual environment and its own `.env` file. For example, to run Task 2:
 
 ```
-cd task2\\\_rag\\\_document\\\_qa
+cd task2\_rag\_document\_qa
 python -m venv venv
-venv\\\\Scripts\\\\activate.bat
+venv\\Scripts\\activate.bat
 pip install -r requirements.txt
 ```
 
