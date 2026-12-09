@@ -1,0 +1,191 @@
+================================================================================
+ TASK 3 - MULTI-TOOL AUTONOMOUS AI AGENT: TEST RESULTS
+ Datheon Internship | Python + Generative AI & LangChain
+================================================================================
+
+Environment
+  Python version : 3.12.10 (virtual environment)
+  Chat model     : gemini-3.5-flash-lite (Google Gemini, with function calling)
+  Tools          : web_search (ddgs), calculator (safe parser), read_file (data folder only)
+  Framework      : LangChain (langchain-core, langchain-google-genai)
+
+Screenshots of these runs are in the evidence folder:
+  evidence/test_tools.png          (RUN 1)
+  evidence/agent_test_results.png  (RUN 2)
+  evidence/agent_web_search.png    (RUN 3)
+
+--------------------------------------------------------------------------------
+RUN 1: tool tests (no AI model involved)
+--------------------------------------------------------------------------------
+(venv) C:\projects\Datheon-Python-GenAI-LangChain-Internship\task3_multi_tool_agent>python test_tools.py
+PASS - 2 + 3 * 4 = 14
+PASS - 12 * 850000 * 1.075 = 10965000
+PASS - 11740000 / 6 = 1956666.666667
+PASS - sqrt(144) = 12
+PASS - division by zero is handled
+PASS - unsafe code is refused
+PASS - commas in numbers give a helpful error
+PASS - huge exponent is refused
+PASS - reads sales_2025.csv
+PASS - missing file lists the available files
+PASS - path traversal ../config.py is blocked
+PASS - absolute path is blocked
+PASS - web search returns results with links
+
+13 passed, 0 failed, 0 skipped
+
+--------------------------------------------------------------------------------
+RUN 2: agent tests with the AI model (tests 1, 2 and 4)
+--------------------------------------------------------------------------------
+(venv) C:\projects\Datheon-Python-GenAI-LangChain-Internship\task3_multi_tool_agent>python test_agent.py 1 2 4
+==============================================================================
+Question: Read sales_2025.csv. What was the total revenue for the six months, and which month had the highest revenue?
+
+--- Step 1 ---
+Thought: I need to read the contents of sales_2025.csv to find the monthly revenues.
+Action: read_file({"filename": "sales_2025.csv"})
+Observation: month,units_sold,unit_price_ngn
+    January,120,15000
+    February,95,15000
+    March,140,15500
+    April,110,15500
+    May,160,16000
+    June,130,16000
+
+--- Step 2 ---
+Thought: Calculate total revenue across all six months.
+Action: calculator({"expression": "120 * 15000 + 95 * 15000 + 140 * 15500 + 110 * 15500 + 160 * 16000 + 130 * 16000"})
+Observation: 11740000
+
+--- Step 3 ---
+Thought: Calculate revenue for May to confirm it is the highest.
+Action: calculator({"expression": "160 * 16000"})
+Observation: 2560000
+
+--- Step 4 ---
+Thought: Verify maximum monthly revenue.
+Action: calculator({"expression": "max(120 * 15000, 95 * 15000, 140 * 15500, 110 * 15500, 160 * 16000, 130 * 16000)"})
+Observation: 2560000
+
+--- Final Answer ---
+Based on sales_2025.csv, the total revenue for the six months was NGN 11,740,000, and the month with the highest revenue was May with NGN 2,560,000.
+
+Calculation:
+Total revenue = (120 * 15000) + (95 * 15000) + (140 * 15500) + (110 * 15500) + (160 * 16000) + (130 * 16000) = 11740000
+
+PASS - Test 1   tools used: ['read_file', 'calculator', 'calculator', 'calculator']
+==============================================================================
+Question: Using office_costs.txt, what is the total cost of 12 laptops and 12 monitors including VAT and delivery?
+
+--- Step 1 ---
+Thought: I need to read office_costs.txt to find the prices of laptops, monitors, VAT, and delivery.
+Action: read_file({"filename": "office_costs.txt"})
+Observation: Office equipment price list (all prices in NGN)
+
+    Laptop: 850000 each
+    Monitor: 210000 each
+
+    VAT rate: 7.5 percent. VAT applies to equipment only, not to delivery.
+    Delivery fee: 45000 flat for the whole order.
+
+--- Step 2 ---
+Thought: Calculate the total cost including equipment, VAT on equipment, and flat delivery fee.
+Action: calculator({"expression": "(12 * 850000 + 12 * 210000) * 1.075 + 45000"})
+Observation: 13719000
+
+--- Final Answer ---
+The total cost is NGN 13,719,000.
+
+Source of prices and terms: office_costs.txt
+Calculation: (12 * 850,000 + 12 * 210,000) * 1.075 + 45,000 = 13,719,000
+
+PASS - Test 2   tools used: ['read_file', 'calculator']
+==============================================================================
+Question: What is the capital of France?
+
+--- Final Answer ---
+The capital of France is Paris.
+
+PASS - Test 4   tools used: none
+==============================================================================
+3/3 agent checks passed
+
+--------------------------------------------------------------------------------
+RUN 3: live web search question (run through the console app)
+--------------------------------------------------------------------------------
+(venv) C:\projects\Datheon-Python-GenAI-LangChain-Internship\task3_multi_tool_agent>python app.py "What is the current exchange rate between the Nigerian naira and the US dollar, and how many naira is 250 US dollars?"
+Question: What is the current exchange rate between the Nigerian naira and the US dollar, and how many naira is 250 US dollars?
+
+--- Step 1 ---
+Thought: I need to find the current exchange rate between the US dollar and the Nigerian naira.
+Action: web_search({"query": "USD to NGN exchange rate 2026"})
+Observation: [1] USD to NGN Exchange Rate History for 2026
+        Jan 1, 2026 - View 2026 exchange rate history between the US Dollar and the Nigerian Naira. Accurate conversions, tables and charts with complete USD/NGN history for 2026.
+        Link: https://www.exchange-rates.org/exchange-rate-history/usd-ngn-2026
+    [2] USD to NGN Exchange Rate in 2026 - Monthly Averages | FxRates
+        See the USD to NGN exchange rate ... [1099 more characters]
+
+--- Step 2 ---
+Thought: I need the live current exchange rate between USD and NGN today.
+Action: web_search({"query": "current USD to NGN exchange rate today"})
+Observation: [1] US dollars to Nigerian nairas Exchange Rate. Convert USD/NGN ...
+        Convert USD to NGN with the Wise Currency Converter. Analyze historical currency charts or live US dollar / Nigerian naira rates and get free rate alerts directly to your email.
+        Link: https://wise.com/us/currency-converter/usd-to-ngn-rate
+    [2] USD to NGN exchange rate today | USD to NGN converter - Wise
+        At the mid-mark ... [1378 more characters]
+
+--- Step 3 ---
+Thought: I need to calculate the equivalent of 250 US dollars in Nigerian naira using the Xe mid-market rate.
+Action: calculator({"expression": "250 * 1347.42"})
+Observation: 336855
+
+--- Final Answer ---
+The current exchange rate between the US dollar and the Nigerian naira is 1 USD to NGN 1,347.42, according to Xe as of 02:36 UTC on 07 December 2026.
+
+Calculation:
+250 * 1347.42 = NGN 336,855.00
+
+Therefore, 250 US dollars is equal to NGN 336,855.00.
+
+(The console display shortens each search result to its first characters; the
+agent itself receives the full text of every result.)
+
+--------------------------------------------------------------------------------
+INTERPRETATION
+--------------------------------------------------------------------------------
+Check                                      | Expected                    | Result
+-------------------------------------------+-----------------------------+-------
+Calculator and file reader unit tests      | 12 checks pass              | PASS
+Security: unsafe code, ../ and absolute    | refused                     | PASS
+  paths blocked
+Web search tool returns results            | results with links          | PASS
+File + calculator: total revenue           | NGN 11,740,000              | PASS
+File + calculator: month with most revenue | May (NGN 2,560,000)         | PASS
+File + calculator: equipment with VAT and  | NGN 13,719,000              | PASS
+  delivery
+No-tool question                           | Paris, with no tool used    | PASS
+Web search + calculator (live)             | live rate x 250 = result    | PASS
+                                           | (the rate varies by day)    |
+
+Hand checks of the arithmetic:
+  Revenue: 1,800,000 + 1,425,000 + 2,170,000 + 1,705,000 + 2,560,000 + 2,080,000
+           = 11,740,000
+  Highest month: May, 160 x 16,000 = 2,560,000
+  Office costs: (12 x 850,000 + 12 x 210,000) x 1.075 + 45,000
+           = 12,720,000 x 1.075 + 45,000 = 13,674,000 + 45,000 = 13,719,000
+  Exchange: 250 x 1,347.42 = 336,855 (the rate is live data and changes daily)
+
+What this demonstrates:
+  1. The agent chooses tools by itself: the file reader and calculator for local
+     data, web search for live data, and no tool at all for a simple question.
+  2. Every step shows the reasoning chain: Thought, Action, Observation, then a
+     Final Answer.
+  3. All numbers come from tools, and the arithmetic is correct.
+  4. Tools are safe by design: the calculator refuses unsafe code and the file
+     reader refuses paths outside the data folder.
+
+Final result: 13/13 tool checks and 3/3 agent checks passed, plus one live
+web-search run. Test 3 of test_agent.py, the live web question, was run through
+the console app (RUN 3) rather than the test script, to save free-tier model
+requests.
+================================================================================

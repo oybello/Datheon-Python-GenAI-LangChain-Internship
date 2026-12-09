@@ -8,6 +8,7 @@ Projects completed for the Datheon Python + Generative AI \& LangChain internshi
 |:-:|-|-|-|:-:|
 |1|[task1\_json\_extractor](task1_json_extractor)|Structured LLM prompt pipeline and JSON extractor. Turns unstructured invoice text into strictly validated JSON using few-shot prompts and arithmetic checks.|Python, Google Gemini, Pydantic|Complete|
 |2|[task2\_rag\_document\_qa](task2_rag_document_qa)|Document Q\&A assistant using Retrieval-Augmented Generation (RAG). Answers questions only from custom PDFs and cites the source file and page.|Python, LangChain, ChromaDB, Google Gemini|Complete|
+| 3 | [task3_multi_tool_agent](task3_multi_tool_agent) | Multi-tool autonomous AI agent. Chooses between web search, a safe calculator and a local file reader to solve compound questions and prints its reasoning chain. | Python, LangChain, Google Gemini, DuckDuckGo | Complete |
 
 Further tasks will be added to this table as they are completed.
 

@@ -1,0 +1,7 @@
+Office equipment price list (all prices in NGN)
+
+Laptop: 850000 each
+Monitor: 210000 each
+
+VAT rate: 7.5 percent. VAT applies to equipment only, not to delivery.
+Delivery fee: 45000 flat for the whole order.
